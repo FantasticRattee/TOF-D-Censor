@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1900" viewBox="0 0 1400 1900" role="img" aria-labelledby="title desc">
+  <title id="title">Canopy TOF Step-by-Step Pipeline</title>
+  <desc id="desc">A seven-step visual guide for using the TOF serial tools from dependency setup to live distance output.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f8ff"/>
+      <stop offset="100%" stop-color="#e7fff5"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fbff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0,0 12,4 0,8" fill="#0f4c81"/>
+    </marker>
+    <style>
+      .title { font: 700 44px 'Avenir Next', 'Segoe UI', sans-serif; fill: #0e2d4f; }
+      .subtitle { font: 500 22px 'Avenir Next', 'Segoe UI', sans-serif; fill: #225b8f; }
+      .step-title { font: 700 36px 'Avenir Next', 'Segoe UI', sans-serif; fill: #0e2d4f; }
+      .step-body { font: 500 24px 'Avenir Next', 'Segoe UI', sans-serif; fill: #1f3f5a; }
+      .cmd { font: 600 23px 'Menlo', 'Consolas', monospace; fill: #0f4c81; }
+      .step-num { font: 700 44px 'Avenir Next', 'Segoe UI', sans-serif; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="1900" fill="url(#bg)"/>
+
+  <text x="700" y="78" text-anchor="middle" class="title">Canopy TOF(D) Workflow</text>
+  <text x="700" y="116" text-anchor="middle" class="subtitle">From sensor setup to live distance readings</text>
+
+  <g transform="translate(100,150)">
+    <rect x="0" y="0" width="1200" height="170" rx="24" fill="url(#card)" stroke="#9bc7ee" stroke-width="2"/>
+    <circle cx="70" cy="85" r="42" fill="#2e7dbe"/>
+    <text x="70" y="99" text-anchor="middle" class="step-num">1</text>
+    <text x="145" y="65" class="step-title">Install serial dependency</text>
+    <text x="145" y="104" class="step-body">Prepare Python environment so scripts can talk to USB serial.</text>
+    <text x="145" y="140" class="cmd">python3 -m pip install pyserial</text>
+  </g>
+
+  <path d="M700 320 L700 365" stroke="#0f4c81" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g transform="translate(100,380)">
+    <rect x="0" y="0" width="1200" height="170" rx="24" fill="url(#card)" stroke="#9bc7ee" stroke-width="2"/>
+    <circle cx="70" cy="85" r="42" fill="#2e7dbe"/>
+    <text x="70" y="99" text-anchor="middle" class="step-num">2</text>
+    <text x="145" y="65" class="step-title">Find your device port</text>
+    <text x="145" y="104" class="step-body">Identify the serial path connected to the TOF module.</text>
+    <text x="145" y="140" class="cmd">ls /dev/cu.*</text>
+  </g>
+
+  <path d="M700 550 L700 595" stroke="#0f4c81" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g transform="translate(100,610)">
+    <rect x="0" y="0" width="1200" height="170" rx="24" fill="url(#card)" stroke="#9bc7ee" stroke-width="2"/>
+    <circle cx="70" cy="85" r="42" fill="#2e7dbe"/>
+    <text x="70" y="99" text-anchor="middle" class="step-num">3</text>
+    <text x="145" y="65" class="step-title">Set port and baud in scripts</text>
+    <text x="145" y="104" class="step-body">Edit PORT / SERIAL_PORT constants to match your hardware path.</text>
+    <text x="145" y="140" class="cmd">PORT='/dev/cu.your-device'</text>
+  </g>
+
+  <path d="M700 780 L700 825" stroke="#0f4c81" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g transform="translate(100,840)">
+    <rect x="0" y="0" width="1200" height="170" rx="24" fill="url(#card)" stroke="#9bc7ee" stroke-width="2"/>
+    <circle cx="70" cy="85" r="42" fill="#2e7dbe"/>
+    <text x="70" y="99" text-anchor="middle" class="step-num">4</text>
+    <text x="145" y="65" class="step-title">Scan likely baud rates</text>
+    <text x="145" y="104" class="step-body">Detect which serial speed returns usable sensor frames.</text>
+    <text x="145" y="140" class="cmd">python3 baud_scanner.py</text>
+  </g>
+
+  <path d="M700 1010 L700 1055" stroke="#0f4c81" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g transform="translate(100,1070)">
+    <rect x="0" y="0" width="1200" height="170" rx="24" fill="url(#card)" stroke="#9bc7ee" stroke-width="2"/>
+    <circle cx="70" cy="85" r="42" fill="#2e7dbe"/>
+    <text x="70" y="99" text-anchor="middle" class="step-num">5</text>
+    <text x="145" y="65" class="step-title">Probe sensor with trigger commands</text>
+    <text x="145" y="104" class="step-body">Use only when stream is silent, to request/force responses.</text>
+    <text x="145" y="140" class="cmd">python3 probe_sensor.py</text>
+  </g>
+
+  <path d="M700 1240 L700 1285" stroke="#0f4c81" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g transform="translate(100,1300)">
+    <rect x="0" y="0" width="1200" height="170" rx="24" fill="url(#card)" stroke="#9bc7ee" stroke-width="2"/>
+    <circle cx="70" cy="85" r="42" fill="#2e7dbe"/>
+    <text x="70" y="99" text-anchor="middle" class="step-num">6</text>
+    <text x="145" y="65" class="step-title">Inspect raw hex stream</text>
+    <text x="145" y="104" class="step-body">Verify bytes are arriving before protocol decoding logic.</text>
+    <text x="145" y="140" class="cmd">python3 debug_sensor.py</text>
+  </g>
+
+  <path d="M700 1470 L700 1515" stroke="#0f4c81" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g transform="translate(100,1530)">
+    <rect x="0" y="0" width="1200" height="170" rx="24" fill="url(#card)" stroke="#7fbc9f" stroke-width="2"/>
+    <circle cx="70" cy="85" r="42" fill="#1d8f52"/>
+    <text x="70" y="99" text-anchor="middle" class="step-num">7</text>
+    <text x="145" y="65" class="step-title">Run live decoder and read distance</text>
+    <text x="145" y="104" class="step-body">`tree_test.py` parses `57 00 FF 00` frames and prints meters + signal.</text>
+    <text x="145" y="140" class="cmd">python3 tree_test.py</text>
+  </g>
+
+  <text x="700" y="1865" text-anchor="middle" class="subtitle">Tip: If Step 4 fails, use Steps 5 and 6 before retrying Step 7.</text>
+</svg>
